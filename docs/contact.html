@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Font links -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Kripa:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Contact</title>
+    </head>
+
+    <body>
+        <nav role="navigation" class="navbar">
+            <header>
+                    <h1>Wheels On Fire</h1>
+            </header>
+
+            <ul>
+                <li><a href=index.html>Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a class="active" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="bgimage"></div>
+
+        <main role="main" class="main">
+            <h1>Contact</h1>
+            
+            <div class="text">
+                <p>If you have any inquiry whether it be feedback, technical support, or you simply want to ask/tell me something, then feel free to do so by filling out the form below!</p>
+
+                <form onsubmit="validateForm()">
+                    <div class="formRow">
+                        <div class="formLabel">
+                            <label for="fname">First name:</label>
+                        </div>
+                        <div class="formInput">
+                            <input type="text" id="fname" name="fname"><br>
+                        </div>
+                    </div>
+                    <div class="formRow">
+                        <div class="formLabel">
+                            <label for="lname">Last name:</label>
+                        </div>
+                        <div class="formInput">
+                            <input type="text" id="lname" name="lname">
+                        </div>
+                    </div>
+                    <div class="formRow">
+                        <div class="formLabel">
+                            <label for="email">Email:</label>
+                        </div>
+                        <div class="formInput">
+                            <input type="email" id="email" name="email">
+                        </div>
+                    </div>
+                    <div class="formRow">
+                        <div class="formLabel">
+                            <label for="inquiry">Reason for inquiry:</label>
+                        </div>
+                        <div class="formInput">
+                            <select name="inquiry">
+                                <option value="general">General</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="support">Technical support</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="formRow">
+                        <div class="formLabel">
+                            <label for="message">Message:</label>
+                        </div>
+                        <div class="formInput">
+                            <textarea name="message" id="message"></textarea>
+                        </div>
+                    </div>
+                    <div class="formRow">
+                        <input type="submit" value="Submit">
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p style="margin: 20px;"><b>Contacts:</b></p>
+            <p>Phone no:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+353 87 123 4567</p>
+            <p>Email address:&nbsp;&nbsp;&nbsp;&nbsp;johnoreilly@gmail.com</p>
+        </footer>
+
+        <script>
+            function validateForm() {
+                event.preventDefault();
+
+                const fname = document.getElementById("fname").value;
+                const lname = document.getElementById("lname").value;
+                const email = document.getElementById("email").value;
+                const message = document.getElementById("message").value;
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (fname === "") {
+                    alert("First name must be filled out");
+                    return;
+                }
+                else if (lname === "") {
+                    alert("Last name must be filled out");
+                    return;
+                }
+                else if (!emailRegex.test(email)) {
+                    alert("Invalid email address");
+                    return;
+                }
+                else if (message === "") {
+                    alert("Please include a message");
+                    return;
+                }
+            }
+        </script>
+    </body>
+</html>
